@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 
 bool is_file_exists(char* fname)
@@ -12,7 +13,7 @@ bool is_file_exists(char* fname)
 
 bool is_valid_format(char* f_format)
 {
-    char* formats[] = {"jpg", "jpeg", "png", "bmp", "tga", "psd", "hdr", "pic", "ppm", "pgm"};
+    char* formats[] = {"jpg", "jpeg", "png", "bmp", "tga", "psd", "hdr", "pic", "ppm", "pgm", "webp"};
     size_t formats_len = sizeof(formats) / sizeof(formats[0]); 
    
     if (f_format == NULL) 
@@ -22,7 +23,7 @@ bool is_valid_format(char* f_format)
 
     for (size_t i = 0; i < formats_len; i++)
     {
-        if (strcmp(formats[i], f_format) == 0)
+        if (strcasecmp(formats[i], f_format) == 0)
         {
             return true;
         }
