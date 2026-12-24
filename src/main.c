@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
                 "                     large             = -l    || 1/6 .\n"
                 "                     extra large       = -xl   || 1/3 .\n"
                 "                     extra extra large = -xxl  || 1/1 .\n"
-                "                     custom line lengh = -llen || custom line length.\n"
+                "                     custom line length = -llen || custom line length.\n"
                 "       options     : -salience [val]   = -sal  || Apply saliency threshold (e.g., -sal 140).\n"
             , executable_name, executable_name, executable_name);
         free(new_argv);
@@ -79,7 +79,7 @@ int main(int argc, char *argv[])
             {"large"             , "-l"   , 6    },
             {"extra large"       , "-xl"  , 3    },
             {"extra extra large ", "-xxl" , 1    },
-            {"costom line lenght", "-llen", -2   }
+            {"costom line length", "-llen", -2   }
     };
 
     int sizes_len = sizeof(sizes) / sizeof(sizes[0]);
@@ -89,7 +89,7 @@ int main(int argc, char *argv[])
 
     if (is_file_exists(file_path) == false)
     {
-        printf("Path error: Invalid file pathd \"%s\" .\n", file_path);
+        printf("Path error: Invalid file path \"%s\" .\n", file_path);
         free(new_argv);
         return 2;
     }
@@ -149,7 +149,7 @@ int main(int argc, char *argv[])
 
     if (resized_image == NULL)
     {
-        printf("Error: Faild to resize image.\n");
+        printf("Error: Failed to resize image.\n");
         image_free(image);
         free(new_argv);
         return 8;
@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
     char *ascii_art = image_2_ascii(resized_image, final_width, final_height, num_channels, saliency_threshold);
     if (ascii_art == NULL) 
     {
-        printf("Error: Faild to transform image into ascii.\n");
+        printf("Error: Failed to transform image into ascii.\n");
         image_free(image);
         free(new_argv);
         return 9;
