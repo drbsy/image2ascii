@@ -4,6 +4,7 @@
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
+#include <ctype.h>
 
 bool is_file_exists(char* fname)
 {
@@ -20,6 +21,9 @@ bool is_valid_format(char* f_format)
     {
         return false;
     }
+
+    for (int j = 0; f_format[j] != '\0'; j++)
+        f_format[j] = tolower((unsigned char)f_format[j]);
 
     for (size_t i = 0; i < formats_len; i++)
     {
