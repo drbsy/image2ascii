@@ -49,8 +49,8 @@ int main(int argc, char *argv[])
 
     if (new_argc < 2 || new_argc > 4)
     {
-        printf( "Usage error : Invalid args.\n"
-                "help        : %s -h or %s -help.\n"
+        printf( "Usage error: Invalid args.\n"
+                "help       : %s -h or %s -help.\n"
                 ,  executable_name, executable_name);
         free(new_argv);
         return 1;
@@ -89,29 +89,30 @@ int main(int argc, char *argv[])
 
     if (is_file_exists(file_path) == false)
     {
-        printf("Path error : Invalid file pathd \"%s\" ." , file_path);
+        printf("Path error: Invalid file pathd \"%s\" .\n", file_path);
         free(new_argv);
         return 2;
     }
 
     if (is_valid_format(file_format) == false)
     {
-        printf("Invalid file format");
+        printf("Invalid file format\n");
         free(new_argv);
         return 3;
     }
     
     int width, height, num_channels;
     unsigned char *image = load_image(file_path, &width, &height, &num_channels);
+    image = NULL;
     if (image == NULL)
     {
-        printf("Error : Faild to load image.");
+        printf("Error: Faild to load image.\n");
         free(new_argv);
         return 4;
     }
     if (width <= 0 || height <= 0 || num_channels <= 0)
     {
-        printf("Error : Invalid image dimensions or corrupted file.");
+        printf("Error: Invalid image dimensions or corrupted file.\n");
         image_free(image);
         free(new_argv);
         return 5;
@@ -124,7 +125,7 @@ int main(int argc, char *argv[])
     if (size_index == -1)
     {
         printf( "Input Error: Invalid size flag.\n"
-                "help        : %s -h or %s -help.\n"
+                "help       : %s -h or %s -help.\n"
                 ,  executable_name, executable_name);
         image_free(image);
         free(new_argv);
@@ -149,7 +150,7 @@ int main(int argc, char *argv[])
 
     if (resized_image == NULL)
     {
-        printf("Error : Faild to resize image.");
+        printf("Error: Faild to resize image.\n");
         image_free(image);
         free(new_argv);
         return 8;
@@ -158,13 +159,13 @@ int main(int argc, char *argv[])
     char *ascii_art = image_2_ascii(resized_image, final_width, final_height, num_channels, saliency_threshold);
     if (ascii_art == NULL) 
     {
-        printf("Error : Faild to transform image into ascii.");
+        printf("Error: Faild to transform image into ascii.\n");
         image_free(image);
         free(new_argv);
         return 9;
     }
 
-    printf("%s", ascii_art);
+    printf("%s\n", ascii_art);
 
     free(ascii_art);
     image_free(resized_image);

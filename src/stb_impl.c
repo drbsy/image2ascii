@@ -12,7 +12,7 @@ unsigned char *load_image(const char *filename, int *width, int *height, int *nu
     
     if (data == NULL)
     {
-        printf("Error : Faild to load the file.");
+        printf("Error: Faild to load the file.\n");
         return NULL;
     }
 
