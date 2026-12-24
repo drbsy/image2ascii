@@ -44,7 +44,7 @@ or:
 
 ### Supported Image Formats
 
-`jpg`, `jpeg`, `png`, `bmp`, `tga`, `psd`, `hdr`, `pic`, `ppm`, `pgm`
+`jpg`, `jpeg`, `png`, `bmp`, `tga`, `psd`, `hdr`, `pic`, `ppm`, `pgm`, `webp` (static)
 
 ---
 
@@ -55,19 +55,19 @@ or:
 **Arch Linux:**
 
 ```bash
-sudo pacman -S --needed base-devel git gcc make
+sudo pacman -S --needed base-devel git gcc make libwebp pkgconf
 ```
 
 **Debian / Ubuntu:**
 
 ```bash
-sudo apt update && sudo apt install -y git gcc make
+sudo apt update && sudo apt install -y git gcc make libwebp-dev pkg-config
 ```
 
 **Fedora:**
 
 ```bash
-sudo dnf install -y git gcc make
+sudo dnf install -y git gcc make libwebp-devel pkgconf-pkg-config
 ```
 
 ### 2. Clone the Repository
