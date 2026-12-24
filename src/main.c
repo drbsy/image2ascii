@@ -103,10 +103,9 @@ int main(int argc, char *argv[])
     
     int width, height, num_channels;
     unsigned char *image = load_image(file_path, &width, &height, &num_channels);
-    image = NULL;
     if (image == NULL)
     {
-        printf("Error: Faild to load image.\n");
+        printf("Error: Failed to load image.\n");
         free(new_argv);
         return 4;
     }
