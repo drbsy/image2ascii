@@ -6,18 +6,15 @@
 #include <sys/stat.h>
 #include <ctype.h>
 
-bool is_file_exists(char* fname)
+bool is_file_exists(char *fname)
 {
     struct stat buffer;
-    return (stat (fname, &buffer) == 0);
+    return (stat(fname, &buffer) == 0);
 }
 
-bool is_valid_format(char* f_format)
+bool is_valid_format(char *f_format, const char *formats[], size_t formats_len)
 {
-    char* formats[] = {"jpg", "jpeg", "png", "bmp", "tga", "psd", "hdr", "pic", "ppm", "pgm", "webp"};
-    size_t formats_len = sizeof(formats) / sizeof(formats[0]); 
-   
-    if (f_format == NULL) 
+    if (f_format == NULL)
     {
         return false;
     }
@@ -35,7 +32,21 @@ bool is_valid_format(char* f_format)
     return false;
 }
 
-char *get_file_format(char* fname)
+bool is_valid_image_format(char *f_format)
+{
+    const char *formats[] = {"jpg", "jpeg", "png", "bmp", "tga", "psd", "hdr", "pic", "ppm", "pgm", "webp"};
+    size_t len = sizeof(formats) / sizeof(formats[0]);
+    return is_valid_format(f_format, formats, len);
+}
+
+bool is_valid_font_format(char *f_format)
+{
+    const char *formats[] = {"ttf", "ttc", "otf"};
+    size_t len = sizeof(formats) / sizeof(formats[0]);
+    return is_valid_format(f_format, formats, len);
+}
+
+char *get_file_format(char *fname)
 {
     size_t fname_len = strlen(fname);
     char *buffer = malloc(BUFFER_SIZE);
@@ -45,7 +56,7 @@ char *get_file_format(char* fname)
     }
     size_t current_size = BUFFER_SIZE;
     size_t current_len = 0;
-    for (size_t i = fname_len; i > 0 ; i--)
+    for (size_t i = fname_len; i > 0; i--)
     {
         if (i - 1 == 0 && fname[i - 1] != '.')
         {
@@ -75,17 +86,19 @@ char *get_file_format(char* fname)
     return buffer;
 }
 
-void rev_string(char* string)
+void rev_string(char *string)
 {
-    if (string == NULL) return;
+    if (string == NULL)
+        return;
 
     size_t len = strlen(string);
-    if (len == 0) return;
+    if (len == 0)
+        return;
 
     size_t left = 0;
     size_t right = len - 1;
     char tmp;
-    
+
     while (left < right)
     {
         tmp = string[left];
@@ -95,4 +108,3 @@ void rev_string(char* string)
         right--;
     }
 }
-

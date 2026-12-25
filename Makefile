@@ -27,6 +27,10 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 
 test: all
 	sh test/test_webp.sh
+	sh test/test_render.sh
+	gcc $(CFLAGS) test/test_render.c build/file_utils.o build/render.o build/stb_impl.o -o test/test_render -lm $(WEBP_LIBS)
+	test/test_render
+	rm -f test/test_render
 
 clean:
 	rm -rf $(BUILD_DIR)

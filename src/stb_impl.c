@@ -155,12 +155,19 @@ unsigned char *resize_image(
     int channels, stbir_pixel_layout pixel_layout
 )
 {
-    if (input_pixels == NULL)
+    if (input_pixels == NULL || input_w <= 0 || input_h <= 0 ||
+        output_w <= 0 || output_h <= 0 || channels <= 0)
     {
         return NULL;
     }
 
-    unsigned char *output_pixels = (unsigned char *)malloc(output_w * output_h * channels);
+    size_t pixel_count = (size_t)output_w * (size_t)output_h;
+    if ((size_t)output_w > SIZE_MAX / (size_t)output_h ||
+        pixel_count > SIZE_MAX / (size_t)channels)
+        return NULL;
+
+    unsigned char *output_pixels =
+        (unsigned char *)malloc(pixel_count * (size_t)channels);
     if (output_pixels == NULL)
     {
         return NULL;
